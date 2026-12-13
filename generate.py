@@ -1,28 +1,32 @@
-"""Contest entry for "Bitcoin Next Friday: One Number, One Reason".
+"""One-number Bitcoin call for the make.fun Friday contest.
 
-Writes the one-line Bitcoin price call to /output/entry.txt.
+Writes a single line, at most 160 characters, naming an exact
+BTC/USD price for Friday 18 December 2026 and the sharpest
+reason behind it, into /output/entry.txt.
 """
 
 import os
 
-# Entry text v4 (winner of eight candidates; see notes-bitcoin-next-friday-call-v4.md).
-LINE = "BTC $49,880 Fri Dec 18: Dec 12 rose despite taker buys at only 43.7% of volume — passive bids absorbed the selling, aiming at the $49,884 half-retrace."
-OUTPUT_PATH = "/output/entry.txt"
-
-assert 1 <= len(LINE) <= 160
-
-
-def write_entry(path, text):
-    directory = os.path.dirname(path)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+CALL = (
+    "BTC $49,630 Fri Dec 18: daily ranges compressed "
+    "$3,742→$1,346 since Dec 10 as price holds $48.1k; "
+    "breaking $48,288 measures the coiled base to $49,634."
+)
+DESTINATION = "/output/entry.txt"
 
 
-def main():
-    write_entry(OUTPUT_PATH, LINE)
+def emit(text, destination=DESTINATION):
+    folder = os.path.dirname(destination)
+    os.makedirs(folder, exist_ok=True)
+    with open(destination, "w", encoding="utf-8") as handle:
+        handle.write(text + "\n")
+
+
+def run():
+    assert 1 <= len(CALL) <= 160, "call over the 160 cap"
+    assert "\n" not in CALL
+    emit(CALL)
 
 
 if __name__ == "__main__":
-    main()
+    run()
