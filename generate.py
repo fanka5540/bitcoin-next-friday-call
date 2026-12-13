@@ -5,8 +5,8 @@ Writes the one-line Bitcoin price call to /output/entry.txt.
 
 import os
 
-# Entry text v2 (chosen from three candidates; see notes-bitcoin-next-friday-call-v2.md).
-LINE = "BTC $49,860 Fri Dec 18: volume is down ~85% from the $42k capitulation and lows rising ($45.6k to $47.6k) — sellers are spent, so price grinds toward $51.1k."
+# Entry text v3 (winner of six candidates; see notes-bitcoin-next-friday-call-v3.md).
+LINE = "BTC $50,180 Fri Dec 18: an ascending triangle — lows $45.6k→$46.9k→$47.6k pressing a flat $48.3k ceiling — breaks up toward $51.1k supply."
 OUTPUT_PATH = "/output/entry.txt"
 
 assert 1 <= len(LINE) <= 160
